@@ -4,11 +4,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'tiktok/ids.txt'
+      - 'tiktok/cover-urls.json'
       - 'scripts/fetch-tiktok.mjs'
       - '.github/workflows/tiktok-covers.yml'
-  schedule:
-    - cron: '17 3 * * 1'
 
 permissions:
   contents: write
@@ -21,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: npm install --no-save sharp@0.33.5
       - run: node scripts/fetch-tiktok.mjs
       - name: Commit covers
         run: |
