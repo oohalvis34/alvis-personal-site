@@ -16,6 +16,14 @@ body{margin:0;background:#121314}
 a{color:#8fa8ff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:#c2d0ff}
 ::selection{background:#8fa8ff;color:#121314}
+.tt-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.tt-track::-webkit-scrollbar{display:none}
+.tt-card{flex:0 0 150px;min-width:0;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.tt-card iframe{width:150px;aspect-ratio:9/16;height:auto;border:0;border-radius:10px;background:#1d1e21;display:block}
+.tt-card figcaption{font-size:13px;line-height:1.45;color:#8d919a}
+.tt-btn{width:44px;height:44px;border-radius:50%;border:1px solid #2a2c30;background:transparent;color:#ecebe8;font:inherit;font-size:16px;cursor:pointer}
+.tt-btn:hover{border-color:#8fa8ff;color:#8fa8ff}
+.tt-btn:focus-visible{outline:2px solid #8fa8ff;outline-offset:2px}
 @media (max-width:600px){section[aria-label="Portrait of Alvis Oh"]{align-items:flex-start!important;padding-top:40px!important}section[aria-label="Portrait of Alvis Oh"] canvas{max-width:62%!important}}
 </style>
 </head>
@@ -24,7 +32,7 @@ a:hover{color:#c2d0ff}
 <section aria-label="Portrait of Alvis Oh" style="background: #121314; padding: 56px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 20px">
 <canvas id="portrait" role="img" aria-label="Halftone dot portrait of Alvis Oh" style="display: block; width: 100%; max-width: 360px; aspect-ratio: 51 / 54; touch-action: pan-y; cursor: crosshair"></canvas>
 </section>
-<div style="padding: 48px 24px 48px">
+<div style="padding: 20px 24px 48px">
 <main style="max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 
 <header style="display: flex; flex-direction: column; gap: 14px">
@@ -86,6 +94,43 @@ a:hover{color:#c2d0ff}
 <span style="font-size: 13px; color: #8d919a; white-space: nowrap">May 2023 – Feb 2024</span>
 </li>
 </ol>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-weight: 500; font-size: 16px; line-height: 1.3">On TikTok</h2>
+<div style="display: flex; gap: 8px">
+<button class="tt-btn" type="button" aria-label="Previous videos" data-dir="-1">&#8592;</button>
+<button class="tt-btn" type="button" aria-label="Next videos" data-dir="1">&#8594;</button>
+</div>
+</div>
+<p style="margin: 0; color: #b4b6bb">Short takes on brand and web design, posted as <a href="https://www.tiktok.com/@oohalvis__">@oohalvis__</a>.</p>
+<div class="tt-track" id="tt-track">
+<figure class="tt-card">
+<iframe src="https://www.tiktok.com/player/v1/7550006343508200722?music_info=0&amp;description=0&amp;rel=0" title="A logo can be a wordmark too" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+<figcaption>A logo can be a wordmark too</figcaption>
+</figure>
+<figure class="tt-card">
+<iframe src="https://www.tiktok.com/player/v1/7458700811330260242?music_info=0&amp;description=0&amp;rel=0" title="Client requests when the startup is barely off the ground" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+<figcaption>Client requests when the startup is barely off the ground</figcaption>
+</figure>
+<figure class="tt-card">
+<iframe src="https://www.tiktok.com/player/v1/7703221659540442386?music_info=0&amp;description=0&amp;rel=0" title="3 years running my design studio" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+<figcaption>3 years running my design studio</figcaption>
+</figure>
+<figure class="tt-card">
+<iframe src="https://www.tiktok.com/player/v1/7695068421259562292?music_info=0&amp;description=0&amp;rel=0" title="Aesthetic websites don't always bring business" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+<figcaption>Aesthetic websites don't always bring business</figcaption>
+</figure>
+<figure class="tt-card">
+<iframe src="https://www.tiktok.com/player/v1/7688399782238358802?music_info=0&amp;description=0&amp;rel=0" title="Noob designer vs pro designer" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+<figcaption>Noob designer vs pro designer</figcaption>
+</figure>
+<figure class="tt-card">
+<iframe src="https://www.tiktok.com/player/v1/7688054427399261447?music_info=0&amp;description=0&amp;rel=0" title="Our newest project, built in Webflow" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+<figcaption>Our newest project, built in Webflow</figcaption>
+</figure>
+</div>
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 14px">
@@ -203,6 +248,13 @@ a:hover{color:#c2d0ff}
   new ResizeObserver(layout).observe(cv);
   cv.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; still ? tick() : kick(); });
   cv.addEventListener('pointerleave', () => { mouse = null; still ? tick() : kick(); });
+})();
+(() => {
+  const t = document.getElementById('tt-track');
+  if (!t) return;
+  document.querySelectorAll('.tt-btn').forEach((b) => b.addEventListener('click', () => {
+    t.scrollBy({ left: +b.dataset.dir * (162 * 2), behavior: 'smooth' });
+  }));
 })();
 </script>
 </body>
