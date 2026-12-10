@@ -18,9 +18,11 @@ a:hover{color:#c2d0ff}
 ::selection{background:#8fa8ff;color:#121314}
 .tt-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
 .tt-track::-webkit-scrollbar{display:none}
-.tt-card{flex:0 0 150px;min-width:0;margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
-.tt-card iframe{width:150px;aspect-ratio:9/16;height:auto;border:0;border-radius:10px;background:#1d1e21;display:block}
-.tt-card figcaption{font-size:13px;line-height:1.45;color:#8d919a}
+.tt-card{flex:0 0 150px;min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.tt-thumb{position:relative;width:150px;aspect-ratio:9/16;border-radius:10px;background:#1d1e21 center/cover no-repeat;border:1px solid #2a2c30;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tt-card:hover .tt-thumb,.tt-card:focus-visible .tt-thumb{border-color:#8fa8ff}
+.tt-card:focus-visible{outline:none}
+.tt-cap{font-size:13px;line-height:1.45;color:#8d919a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tt-btn{width:44px;height:44px;border-radius:50%;border:1px solid #2a2c30;background:transparent;color:#ecebe8;font:inherit;font-size:16px;cursor:pointer}
 .tt-btn:hover{border-color:#8fa8ff;color:#8fa8ff}
 .tt-btn:focus-visible{outline:2px solid #8fa8ff;outline-offset:2px}
@@ -106,30 +108,46 @@ a:hover{color:#c2d0ff}
 </div>
 <p style="margin: 0; color: #b4b6bb">Short takes on brand and web design, posted as <a href="https://www.tiktok.com/@oohalvis__">@oohalvis__</a>.</p>
 <div class="tt-track" id="tt-track">
-<figure class="tt-card">
-<iframe src="https://www.tiktok.com/player/v1/7550006343508200722?music_info=0&amp;description=0&amp;rel=0" title="A logo can be a wordmark too" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-<figcaption>A logo can be a wordmark too</figcaption>
-</figure>
-<figure class="tt-card">
-<iframe src="https://www.tiktok.com/player/v1/7458700811330260242?music_info=0&amp;description=0&amp;rel=0" title="Client requests when the startup is barely off the ground" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-<figcaption>Client requests when the startup is barely off the ground</figcaption>
-</figure>
-<figure class="tt-card">
-<iframe src="https://www.tiktok.com/player/v1/7703221659540442386?music_info=0&amp;description=0&amp;rel=0" title="3 years running my design studio" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-<figcaption>3 years running my design studio</figcaption>
-</figure>
-<figure class="tt-card">
-<iframe src="https://www.tiktok.com/player/v1/7695068421259562292?music_info=0&amp;description=0&amp;rel=0" title="Aesthetic websites don't always bring business" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-<figcaption>Aesthetic websites don't always bring business</figcaption>
-</figure>
-<figure class="tt-card">
-<iframe src="https://www.tiktok.com/player/v1/7688399782238358802?music_info=0&amp;description=0&amp;rel=0" title="Noob designer vs pro designer" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-<figcaption>Noob designer vs pro designer</figcaption>
-</figure>
-<figure class="tt-card">
-<iframe src="https://www.tiktok.com/player/v1/7688054427399261447?music_info=0&amp;description=0&amp;rel=0" title="Our newest project, built in Webflow" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
-<figcaption>Our newest project, built in Webflow</figcaption>
-</figure>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7550006343508200722" data-id="7550006343508200722">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">A logo can be a wordmark too</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7458700811330260242" data-id="7458700811330260242">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">Client requests when the startup is barely off the ground</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7703221659540442386" data-id="7703221659540442386">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">3 years running my design studio</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7695068421259562292" data-id="7695068421259562292">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">Aesthetic websites don't always bring business</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7688399782238358802" data-id="7688399782238358802">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">Noob designer vs pro designer</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7688054427399261447" data-id="7688054427399261447">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">Our newest project, built in Webflow</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7681904428957322504" data-id="7681904428957322504">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap">Simplicity is how to design for the agentic world</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7679844050299620616" data-id="7679844050299620616">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap" data-fill="1">Watch on TikTok</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7667608919858023688" data-id="7667608919858023688">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap" data-fill="1">Watch on TikTok</span>
+</a>
+<a class="tt-card" href="https://www.tiktok.com/@oohalvis__/video/7667603070477520136" data-id="7667603070477520136">
+<span class="tt-thumb"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg></span>
+<span class="tt-cap" data-fill="1">Watch on TikTok</span>
+</a>
 </div>
 </section>
 
@@ -252,9 +270,39 @@ a:hover{color:#c2d0ff}
 (() => {
   const t = document.getElementById('tt-track');
   if (!t) return;
-  document.querySelectorAll('.tt-btn').forEach((b) => b.addEventListener('click', () => {
-    t.scrollBy({ left: +b.dataset.dir * (162 * 2), behavior: 'smooth' });
-  }));
+  const cards = [...t.querySelectorAll('.tt-card')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const current = () => {
+    let best = 0, d = Infinity;
+    cards.forEach((c, i) => { const x = Math.abs(c.offsetLeft - t.offsetLeft - t.scrollLeft); if (x < d) { d = x; best = i; } });
+    return best;
+  };
+  const atEnd = () => t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+  const go = (dir) => {
+    let i;
+    if (dir > 0 && atEnd()) i = 0;
+    else if (dir < 0 && t.scrollLeft <= 4) i = cards.length - 1;
+    else i = Math.max(0, Math.min(cards.length - 1, current() + dir * 2));
+    t.scrollTo({ left: cards[i].offsetLeft - t.offsetLeft, behavior: still ? 'auto' : 'smooth' });
+  };
+  let timer = 0, paused = false;
+  const restart = () => { clearInterval(timer); if (!still) timer = setInterval(() => { if (!paused && !document.hidden) go(1); }, 4000); };
+  document.querySelectorAll('.tt-btn').forEach((b) => b.addEventListener('click', () => { go(+b.dataset.dir); restart(); }));
+  ['pointerenter', 'touchstart', 'focusin'].forEach((e) => t.addEventListener(e, () => { paused = true; }, { passive: true }));
+  ['pointerleave', 'focusout'].forEach((e) => t.addEventListener(e, () => { paused = false; }));
+  t.addEventListener('touchend', () => setTimeout(() => { paused = false; }, 3000), { passive: true });
+  restart();
+  cards.forEach((c) => {
+    fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(c.href))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        if (typeof d.thumbnail_url === 'string' && /^https:\/\//.test(d.thumbnail_url)) c.querySelector('.tt-thumb').style.backgroundImage = 'url("' + d.thumbnail_url.replace(/"/g, '%22') + '")';
+        const cap = c.querySelector('.tt-cap[data-fill]');
+        if (cap && typeof d.title === 'string') cap.textContent = d.title.replace(/#\S+/g, '').trim() || 'Watch on TikTok';
+      })
+      .catch(() => {});
+  });
 })();
 </script>
 </body>
