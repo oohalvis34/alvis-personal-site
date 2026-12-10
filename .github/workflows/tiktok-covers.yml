@@ -1,0 +1,30 @@
+name: Refresh TikTok covers
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tiktok/ids.txt'
+      - 'scripts/fetch-tiktok.mjs'
+      - '.github/workflows/tiktok-covers.yml'
+  schedule:
+    - cron: '17 3 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/fetch-tiktok.mjs
+      - name: Commit covers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add tiktok
+          git diff --cached --quiet || (git commit -m "Update TikTok covers" && git push)

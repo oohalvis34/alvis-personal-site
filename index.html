@@ -306,16 +306,18 @@ a:hover{color:#c2d0ff}
   t.addEventListener('touchend', () => setTimeout(() => { paused = false; }, 3000), { passive: true });
   restart();
   cards.forEach((c) => {
-    fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(c.href))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!d) return;
-        if (typeof d.thumbnail_url === 'string' && /^https:\/\//.test(d.thumbnail_url)) c.querySelector('.tt-thumb').style.backgroundImage = 'url("' + d.thumbnail_url.replace(/"/g, '%22') + '")';
-        const cap = c.querySelector('.tt-cap[data-fill]');
-        if (cap && typeof d.title === 'string') cap.textContent = d.title.replace(/#\S+/g, '').trim() || 'Watch on TikTok';
-      })
-      .catch(() => {});
+    const img = new Image();
+    img.onload = () => { c.querySelector('.tt-thumb').style.backgroundImage = 'url("/tiktok/' + c.dataset.id + '.jpg")'; };
+    img.src = '/tiktok/' + c.dataset.id + '.jpg';
   });
+  fetch('/tiktok/data.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d) return;
+    cards.forEach((c) => {
+      const cap = c.querySelector('.tt-cap[data-fill]');
+      const v = d[c.dataset.id];
+      if (cap && v && typeof v.title === 'string' && v.title) cap.textContent = v.title;
+    });
+  }).catch(() => {});
 })();
 (() => {
   const m = document.getElementById('tt-modal');
