@@ -19,3 +19,17 @@ for (const [id, url] of Object.entries(urls)) {
     console.log('skip', id, e.message);
   }
 }
+
+// Site photos (e.g. from LinkedIn), saved as photos/<name>.jpg at their own shape.
+let photos = {};
+try { photos = JSON.parse(await readFile('photos/sources.json', 'utf8')); } catch {}
+for (const [name, url] of Object.entries(photos)) {
+  try {
+    const r = await fetch(url, { headers: { 'user-agent': UA } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    await sharp(Buffer.from(await r.arrayBuffer())).resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true }).toFile(`photos/${name}.jpg`);
+    console.log('ok', name);
+  } catch (e) {
+    console.log('skip', name, e.message);
+  }
+}
