@@ -62,6 +62,13 @@ a:hover{color:#2B3A67}
 .books li p{margin:8px 0 0;font-size:13px;line-height:1.6;color:#2B3A67}
 .books li span{display:block;font-size:13px;color:#5A6794}
 .msg-img{display:block;width:auto;height:auto;max-width:min(420px,92vw);max-height:calc(100dvh - 110px);border-radius:12px;border:1px solid #D3DAEE}
+.fade{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:5;pointer-events:none;transition:opacity .3s}
+.fade.off{opacity:0}
+.fade i{position:absolute;inset:0}
+.fade i:nth-child(1){-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 35%);mask-image:linear-gradient(to bottom,transparent 0%,#000 35%)}
+.fade i:nth-child(2){-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,transparent 25%,#000 60%);mask-image:linear-gradient(to bottom,transparent 25%,#000 60%)}
+.fade i:nth-child(3){-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to bottom,transparent 50%,#000 90%);mask-image:linear-gradient(to bottom,transparent 50%,#000 90%)}
+.fade i:nth-child(4){background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.75))}
 </style>
 </head>
 <body>
@@ -233,6 +240,7 @@ a:hover{color:#2B3A67}
 </main>
 </div>
 </div>
+<div class="fade" id="fade" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <dialog class="tt-modal" id="books-modal" aria-labelledby="books-title">
 <div class="tt-box" id="books-box">
 <button class="tt-close" id="books-close" type="button" aria-label="Close book list">&#10005;</button>
@@ -429,6 +437,14 @@ a:hover{color:#2B3A67}
   o.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); m.showModal(); } });
   document.getElementById('books-close').addEventListener('click', () => m.close());
   m.addEventListener('click', (e) => { if (e.target === m || e.target.id === 'books-box') m.close(); });
+})();
+(() => {
+  const f = document.getElementById('fade');
+  const upd = () => f.classList.toggle('off', window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 120);
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
+  new ResizeObserver(upd).observe(document.body);
+  upd();
 })();
 </script>
 </body>
