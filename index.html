@@ -52,7 +52,7 @@ a:hover{color:#1B2C78}
 .tt-btn{width:44px;height:44px;border-radius:50%;border:1px solid #D3DAEE;background:transparent;color:#091540;font:inherit;font-size:16px;cursor:pointer}
 .tt-btn:hover{border-color:#2F4FE0;color:#2F4FE0}
 .tt-btn:focus-visible{outline:2px solid #2F4FE0;outline-offset:2px}
-@media (max-width:600px){section[aria-label="Portrait of Alvis Oh"]{align-items:flex-start!important;padding-top:40px!important}section[aria-label="Portrait of Alvis Oh"] canvas{max-width:180px!important}}
+@media (max-width:600px){section[aria-label="Portrait of Alvis Oh"]{align-items:flex-start!important;padding-top:40px!important}section[aria-label="Portrait of Alvis Oh"] svg{max-width:180px!important}}
 .pop{display:inline-block;white-space:nowrap;line-height:1.3;text-decoration:none;border-bottom:1px solid currentColor}
 .pop:focus-visible{outline:2px solid #2F4FE0;outline-offset:2px;border-radius:4px}
 .books{box-sizing:border-box;width:min(520px,92vw);max-height:calc(100dvh - 110px);overflow-y:auto;padding:24px;border-radius:12px;border:1px solid #D3DAEE;background:#FFFFFF;font-size:14px;line-height:1.5}
@@ -74,7 +74,7 @@ a:hover{color:#1B2C78}
 <body>
 <div style="background: #FFFFFF; color: #091540; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 14px; line-height: 1.7">
 <section class="hero" aria-label="Portrait of Alvis Oh" style="position: relative; overflow: hidden; background: #FFFFFF; padding: 56px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 20px">
-<div style="width: 100%; max-width: 560px; margin: 0 auto"><canvas id="portrait" class="pt" role="img" aria-label="Halftone dot portrait of Alvis Oh" style="display: block; width: 100%; max-width: 220px; aspect-ratio: 51 / 54; touch-action: pan-y; cursor: crosshair"></canvas></div>
+<div style="width: 100%; max-width: 560px; margin: 0 auto"><svg id="portrait" class="pt" viewBox="0 0 51 54" fill="#091540" role="img" aria-label="Halftone dot portrait of Alvis Oh" style="display: block; width: 100%; max-width: 220px; aspect-ratio: 51 / 54; touch-action: pan-y; cursor: crosshair"><rect width="51" height="54" fill="transparent"/></svg></div>
 </section>
 <div style="padding: 20px 24px 48px">
 <main style="max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
@@ -328,42 +328,37 @@ a:hover{color:#1B2C78}
       '000000000000322244444433255444333233320000000000000',
       '000000000000000023444433254444333200000000000000000'
     ];
-  const cv = document.getElementById('portrait');
-  const ctx = cv.getContext('2d');
+  const el = document.getElementById('portrait');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dots = [];
-  GRID.forEach((row, r) => { for (let c = 0; c < row.length; c++) { const q = +row[c]; if (q) dots.push({ c, r, q, x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, g: still ? 1 : 0, rate: 0.06 + ((c * 7 + r * 13) % 10) / 100 }); } });
-  let s = 1, dpr = 1, mouse = null, raf = 0, placed = false;
-  const draw = () => {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#091540'; ctx.beginPath();
-    for (const d of dots) { const rad = s * 0.5 * ((10 - d.q) / 9) * d.g; if (rad < 0.25) continue; ctx.moveTo(d.x + rad, d.y); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2); }
-    ctx.fill();
-  };
+  const R = 7, dots = [], frag = document.createDocumentFragment();
+  GRID.forEach((row, r) => { for (let c = 0; c < row.length; c++) { const q = +row[c]; if (!q) continue;
+    const n = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), hx = c + 0.5, hy = r + 0.5;
+    n.setAttribute('cx', hx); n.setAttribute('cy', hy); frag.appendChild(n);
+    dots.push({ n, hx, hy, x: hx, y: hy, vx: 0, vy: 0, size: (10 - q) / 18, g: still ? 1 : 0, rate: 0.06 + ((c * 7 + r * 13) % 10) / 100, rest: false });
+  } });
+  el.appendChild(frag);
+  let mouse = null, raf = 0;
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const put = (d) => { d.n.setAttribute('cx', d.x.toFixed(3)); d.n.setAttribute('cy', d.y.toFixed(3)); d.n.setAttribute('r', (d.size * d.g).toFixed(3)); };
   function tick() {
-    raf = 0; const R = s * 7; let moving = false;
+    raf = 0; let moving = false;
     for (const d of dots) {
       let tx = d.hx, ty = d.hy, grow = 1;
       if (mouse) { const dx = d.hx - mouse.x, dy = d.hy - mouse.y, dist = Math.hypot(dx, dy);
-        if (dist < R) { const f = 1 - dist / R, push = f * f * s * 2.6; tx += dx / (dist || 1) * push; ty += dy / (dist || 1) * push; grow = 1 + f * 0.7; } }
-      if (still) { d.x = tx; d.y = ty; d.g = grow; continue; }
+        if (dist < R) { const f = 1 - dist / R, push = f * f * 2.6; tx += dx / (dist || 1) * push; ty += dy / (dist || 1) * push; grow = 1 + f * 0.7; } }
+      if (d.rest && tx === d.hx && ty === d.hy) continue;
+      if (still) { d.x = tx; d.y = ty; d.g = grow; d.rest = grow === 1; put(d); continue; }
       d.vx = (d.vx + (tx - d.x) * 0.16) * 0.74; d.vy = (d.vy + (ty - d.y) * 0.16) * 0.74;
-      d.x += d.vx; d.y += d.vy; d.g += (grow - d.g) * d.rate;
-      if (Math.abs(d.vx) + Math.abs(d.vy) > 0.03 || Math.abs(grow - d.g) > 0.005) moving = true;
+      d.x += d.vx; d.y += d.vy; d.g += (grow - d.g) * d.rate; d.rest = false;
+      if (Math.abs(d.vx) + Math.abs(d.vy) + Math.abs(tx - d.x) + Math.abs(ty - d.y) > 0.004 || Math.abs(grow - d.g) > 0.005) moving = true;
+      else { d.x = tx; d.y = ty; d.g = grow; d.vx = d.vy = 0; d.rest = grow === 1; }
+      put(d);
     }
-    draw(); if (moving) kick();
+    if (moving) kick();
   }
-  const layout = () => {
-    const w = cv.clientWidth, h = cv.clientHeight; dpr = window.devicePixelRatio || 1;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); s = w / GRID[0].length;
-    for (const d of dots) { d.hx = (d.c + 0.5) * s; d.hy = (d.r + 0.5) * s; if (!placed) { d.x = d.hx; d.y = d.hy; } }
-    placed = true; still ? tick() : kick();
-  };
-  new ResizeObserver(layout).observe(cv);
-  cv.addEventListener('pointermove', (e) => { const b = cv.getBoundingClientRect(); mouse = { x: e.clientX - b.left, y: e.clientY - b.top }; still ? tick() : kick(); });
-  cv.addEventListener('pointerleave', () => { mouse = null; still ? tick() : kick(); });
+  el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); mouse = { x: (e.clientX - b.left) / b.width * 51, y: (e.clientY - b.top) / b.height * 54 }; kick(); });
+  el.addEventListener('pointerleave', () => { mouse = null; kick(); });
+  kick();
 })();
 (() => {
   const t = document.getElementById('tt-track');
